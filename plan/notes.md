@@ -8,11 +8,11 @@ The plan assumes the recommended choice until the maintainer decides otherwise.
    scanning first.
 2. **Default behaviour.** Recommended: ask on suspicious, block only on hard rules. Alternative:
    strict automatic blocking.
-3. **Weights licence.** Recommended: train `command_risk` on permissive data only, and keep
-   Cyber-Jev's non-commercial weights as an optional extra. Alternative: non-commercial weights
-   with more data to choose from.
-4. **Starting weights.** Recommended: Nano-Jev, whose weights are MIT. Cyber-Jev's are closer to the
-   task but non-commercial. Compare both on the validation set if the licence choice in 3 allows it.
+3. **If the MiniLM comparison wins.** Recommended: ship the better model and report both. Alternative:
+   ship only the from-scratch model.
+4. **SafeJEV.** Recommended: keep its policy and MCP proxy, since they are not a model. Alternative:
+   write our own.
+5. **Paper focus.** Recommended: trust-aware input for agent safety, the clearest step beyond Cyber-Jev.
 
 ## Log
 
@@ -26,3 +26,10 @@ The plan assumes the recommended choice until the maintainer decides otherwise.
 - The published `cyberjev` package requires PyTorch, so GuardJev will load its ONNX file directly.
 - SafeJEV's `scan()` is the right entry point for the hook: it returns `ask` as a result, whereas
   `check_tool_call()` also runs an approver, which would compete with Claude Code's own prompt.
+
+### 2027-01-01 — change of direction: own model from scratch
+
+- The maintainer chose a multi-use security cross-encoder trained from scratch, with no other Jev model.
+  This replaces the plan to load Cyber-Jev's weights and fine-tune `command_risk` from Nano-Jev.
+- `03_command_risk.md` became `03_model_design.md`.
+- The Cyber-Jev paper is published, so GuardJev cites it and discloses the relation.

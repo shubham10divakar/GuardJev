@@ -7,14 +7,14 @@ files, links and agent actions on your own machine, then a fixed policy decides:
 > **Status: planning.** Nothing is implemented and there is no PyPI release yet.
 > Everything below describes the intended design.
 
-GuardJev is part of the Jev family of small, local decision models: text in, a probability per
-option out, no generated text. It builds on two sibling projects:
+At its centre is one small security model, **trained from scratch**: text in, a probability per
+option out, no generated text. It is planned to cover risky commands and scripts, prompt injection
+and agent actions that do not match the user's goal, with phishing and other tasks later. Fixed
+rules work without the model.
 
-- [Cyber-Jev](https://github.com/shubham10divakar/CyberJev): prompt injection, phishing URL and
-  web attack checks.
-- [SafeJEV](https://github.com/shubham10divakar/safejev): policy, approvals, audit log and MCP proxy.
-
-Its new part is `command_risk`: is this shell command or script safe, suspicious or malicious?
+GuardJev extends the line of [Cyber-Jev](https://github.com/shubham10divakar/CyberJev)
+([paper](https://doi.org/10.62762/NGCST.2026.358984)) but shares no weights or model code with it.
+It uses [SafeJEV](https://github.com/shubham10divakar/safejev) for policy, audit log and MCP proxy.
 
 ## Planned use
 
@@ -38,5 +38,5 @@ that pass through it, such as agent tool calls. For everything else it detects a
 - [Aims, scope and success criteria](plan/00_aims.md)
 - [Implementation plan](plan/01_implementation_plan.md)
 - [Threat model](plan/02_threat_model.md)
-- [`command_risk`: data, training and evaluation](plan/03_command_risk.md)
+- [Model: design, data, training and evaluation](plan/03_model_design.md)
 - [Notes and open decisions](plan/notes.md)

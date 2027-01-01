@@ -40,7 +40,7 @@ A pip-installable guard that runs on a personal computer, needs no cloud service
 | Benign commands flagged (ask or block), held-out sources | ≤ 1% | ≤ 0.3% |
 | Benign commands **blocked** | ≤ 0.1% | 0 seen |
 | Hard-rule cases in our test suite caught | 100% | 100% |
-| `command_risk` detection at 1% false positives, held-out | better than rules and TF-IDF | ≥ 0.80 |
+| Model detection at 1% false positives, held-out | better than rules and TF-IDF | ≥ 0.80 |
 | Added delay per agent call, service running (median / p95) | ≤ 100 / 250 ms | ≤ 50 / 120 ms |
 | Model time per command, CPU | ≤ 10 ms median | ≤ 5 ms |
 | Core install | no PyTorch | no PyTorch |
@@ -49,6 +49,6 @@ Why 1% matters: at 200 agent commands a day, 1% is two needless interruptions da
 
 ## Kill criterion for the model
 
-`command_risk` becomes a default only if, on held-out sources and across 3 seeds, its detection at
+Each model task becomes a default only if, on held-out sources and across 3 seeds, its detection at
 1% false positives beats **both** the rules and a TF-IDF baseline by at least 0.05. If not, the
 rules stay the default and the result is written up as it is.

@@ -29,10 +29,7 @@ file watcher ─────┘   (decode,     (fixed)  (raise             └�
 - **SafeJEV** (core dependency; its core needs only `pyyaml`): `Policy`, `Authorizer`, `AuditLog`,
   `MCPProxy`. GuardJev adds its checks through the `SafeJEV(detectors=[...])` argument.
   SafeJEV's own detectors are heuristic today, as it has no published trained weights.
-- **Cyber-Jev weights** (optional): `prompt_injection`, `phishing_url`. The `cyberjev` package
-  requires PyTorch even with its ONNX backend, so GuardJev loads the published int8 ONNX file
-  itself with `onnxruntime` and `tokenizers`. The weights are CC-BY-NC-4.0, so they are never
-  downloaded without the user choosing them.
+- **No other Jev model.** GuardJev trains its own; see [`03_model_design.md`](03_model_design.md).
 
 ## Packaging
 
@@ -110,10 +107,16 @@ Each step ends with passing tests and a commit.
 - [ ] **11. Quarantine.** Move to a locked folder with the original path and hash; `restore` undoes
   it. Always asks first.
 
-### Release 0.3: the `command_risk` model
+### Release 0.3: the GuardJev model
 
-- [ ] **12. Data**, **13. baselines**, **14. training**, **15. ONNX export and weights release.**
-  See [`03_command_risk.md`](03_command_risk.md). Ships as a default only if it passes the kill criterion.
+Data work (step 12) can start alongside release 0.1. Details: [`03_model_design.md`](03_model_design.md).
+
+- [ ] **12. Data and baselines.** Done when every source's licence and origin is recorded, duplicates are
+  removed, and the rules, TF-IDF and length baselines are measured.
+- [ ] **13. Tokenizer, model and pilot.** Done when the model overfits a tiny set and training speed is known.
+- [ ] **14. Pretraining, then training all first-release tasks**, plus the MiniLM comparison.
+- [ ] **15. Calibration, int8 ONNX export, held-out test, weights release.** A task ships as a default
+  only if it passes the kill criterion.
 
 ### Release 0.4: wider reach
 
